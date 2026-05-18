@@ -39,11 +39,11 @@ jobs:
       url: http://exclusive-pain.surge.sh
     steps:
     - name: Download the Build Artifact
-      uses: actions/download-artifact@v7.0.1
+      uses: actions/download-artifact@v3.1.0
       with:
         name: build
     - name: deploy to surge
-      run: npx surge --project '.' --domain <replace-with-your-surge-url>.surge.sh
+      run: npx surge --project '.' --domain exclusive-pain.surge.sh
       env:
         SURGE_LOGIN: ${{ secrets.SURGE_LOGIN }}
         SURGE_TOKEN: ${{ secrets.SURGE_TOKEN }}
